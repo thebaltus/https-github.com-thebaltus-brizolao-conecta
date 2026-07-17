@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brizolão Conecta — Mural digital do Colégio Brizolão</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Work+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="board-frame">
+
+    <header class="chalkboard-header">
+      <div class="header-inner">
+        <p class="chalk-eyebrow">Colégio Brizolão · Nova Iguaçu, RJ</p>
+        <h1 class="chalk-title">Brizolão <span>Conecta</span></h1>
+        <p class="chalk-subtitle">Um só mural para escola, família e alunos acompanharem tudo.</p>
+      </div>
+    </header>
+
+    <nav class="role-switch" aria-label="Selecionar perfil de acesso">
+      <span class="role-label">Entrando como</span>
+      <div class="role-buttons">
+        <button type="button" class="role-btn active" data-role="familia">Pai / Responsável</button>
+        <button type="button" class="role-btn" data-role="equipe">Professor / Coordenação</button>
+      </div>
+    </nav>
+
+    <main class="board-main">
+
+      <section class="composer" id="composer" hidden>
+        <h2 class="composer-title">Publicar novo aviso</h2>
+        <form id="composer-form">
+          <div class="field">
+            <label for="titulo">Título</label>
+            <input type="text" id="titulo" name="titulo" maxlength="80" placeholder="Ex: Reunião de pais — 6º ano" required>
+          </div>
+
+          <div class="field-row">
+            <div class="field">
+              <label for="categoria">Categoria</label>
+              <select id="categoria" name="categoria" required>
+                <option value="academico">Acadêmico</option>
+                <option value="administrativo">Administrativo</option>
+                <option value="evento">Evento</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="destinatario">Destinado a</label>
+              <select id="destinatario" name="destinatario" required>
+                <option value="todos">Toda a escola</option>
+                <option value="fundamental">Ensino Fundamental</option>
+                <option value="medio">Ensino Médio</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="data">Data</label>
+              <input type="date" id="data" name="data" required>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="mensagem">Mensagem</label>
+            <textarea id="mensagem" name="mensagem" rows="3" maxlength="400" placeholder="Escreva o comunicado..." required></textarea>
+          </div>
+
+          <button type="submit" class="pin-button">Fixar no mural</button>
+        </form>
+      </section>
+
+      <section class="filters" aria-label="Filtrar avisos por categoria">
+        <button type="button" class="filter-btn active" data-filter="todos">Todos</button>
+        <button type="button" class="filter-btn" data-filter="academico">Acadêmico</button>
+        <button type="button" class="filter-btn" data-filter="administrativo">Administrativo</button>
+        <button type="button" class="filter-btn" data-filter="evento">Evento</button>
+        <span class="unread-counter" id="unread-counter" hidden></span>
+      </section>
+
+      <div class="board-columns">
+        <section class="mural" id="mural" aria-label="Mural de avisos">
+          <!-- avisos injetados via JS -->
+        </section>
+
+        <aside class="agenda">
+          <h2>Próximos eventos</h2>
+          <ul id="agenda-list" class="agenda-list"></ul>
+        </aside>
+      </div>
+
+    </main>
+
+    <footer class="board-footer">
+      <p>Projeto de extensão — Sistemas de Informação e Sociedade · Colégio Brizolão Asa Branca</p>
+    </footer>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
